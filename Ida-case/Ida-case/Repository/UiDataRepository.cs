@@ -18,4 +18,9 @@ public class UiDataRepository : IUiDataRepository
     {
         throw new NotImplementedException();
     }
+
+    public Task<CountryDto[]> GetCountries()
+    {
+        throw new NotImplementedException();
+    }
 }
