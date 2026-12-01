@@ -40,6 +40,9 @@ public class CompanyService(IUiDataRepository repository)
         Id = company.Id,
         Name = company.CompanyName ?? company.Name,
         Address = company.Address,
-        ParentCompanyId = company.ParentCompanyId
+        ParentCompanyId = company.ParentCompanyId,
+        NegotiationCounterpartIsMunicipal =  company.NegotiationCounterpartIsMunicipal,
+        NegotiationCounterpartIsRegional =  company.NegotiationCounterpartIsRegional,
+        NegotiationCounterpartIsState =   company.NegotiationCounterpartIsState,
     };
 }

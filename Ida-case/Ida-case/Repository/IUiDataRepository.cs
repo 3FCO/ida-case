@@ -12,8 +12,8 @@ public interface IUiDataRepository
     
     Task<List<EducationInstitution>> GetEducationInstitutions(bool isStudent, CancellationToken ct = default);
     Task<List<EducationInstitution>> GetEducationInstitutionsByType(bool isStudent, string typeId, string culture, CancellationToken ct = default);
-    Task<List<EducationSpecialization>> GetEducationInstitutionsByInstituteAndLevel(string instituteId, string levelId, bool isStudent, bool hasPhdEducation, CancellationToken ct = default);
-    Task<List<EducationSpecialization>> GetSpecializationsByType(string instituteId, bool isStudent, string typeId, string culture, CancellationToken ct = default);
+    Task<List<EducationSpecialization>> GetEducationInstitutionsByInstituteAndLevel(Guid instituteId, string levelId, bool isStudent, bool hasPhdEducation, CancellationToken ct = default);
+    Task<List<EducationSpecialization>> GetSpecializationsByType(Guid instituteId, bool isStudent, CancellationToken ct = default);
     Task<List<EducationType>> GetEducationTypes(CancellationToken ct = default);
     Task<List<EducationLevel>> GetEducationLevels(CancellationToken ct = default);
     

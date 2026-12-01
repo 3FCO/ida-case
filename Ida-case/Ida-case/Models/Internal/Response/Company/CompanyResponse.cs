@@ -6,4 +6,7 @@ public class CompanyResponse
     public string? Name { get; set; }
     public string? Address { get; set; }
     public Guid? ParentCompanyId { get; set; }
+    public bool NegotiationCounterpartIsMunicipal { get; set; }
+    public bool NegotiationCounterpartIsRegional { get; set; }
+    public bool NegotiationCounterpartIsState { get; set; }
 };

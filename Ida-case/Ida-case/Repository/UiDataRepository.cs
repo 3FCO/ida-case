@@ -4,22 +4,24 @@ using Ida_case.Models.external;
 
 namespace Ida_case.Repository;
 
-public class UiDataRepository(HttpClient httpClient)
+public class UiDataRepository(HttpClient _httpClient)
     : IUiDataRepository
 {
     public Task<List<CompanyDto>> GetCompanies(
         string query,
         CompanyAssociation companyAssociation,
         CancellationToken ct = default)
-        => GetList(
+    {
+        return GetList(
             $"api/companies?q={Uri.EscapeDataString(query)}" +
             $"&companyAssociation={companyAssociation}", ct);
+    } 
 
     public async Task<CompanyDto?> GetCompany(
         Guid companyId,
         CancellationToken ct = default)
     {
-        using var response = await httpClient.GetAsync(
+        using var response = await _httpClient.GetAsync(
             $"api/companies/{companyId}", ct);
 
         if (response.StatusCode == HttpStatusCode.NotFound)
@@ -42,9 +44,12 @@ public class UiDataRepository(HttpClient httpClient)
         throw new NotImplementedException();
     }
 
-    public Task<List<EducationInstitution>> GetEducationInstitutions(bool isStudent, CancellationToken ct = default)
+    public async Task<List<EducationInstitution>> GetEducationInstitutions(bool isStudent, CancellationToken ct = default)
     {
-        throw new NotImplementedException();
+        return await _httpClient
+                   .GetFromJsonAsync<List<EducationInstitution>>(
+                       $"api/educations/institutions?isStudent={isStudent}", ct)
+               ?? throw new InvalidDataException("Empty response");
     }
 
     public Task<List<EducationInstitution>> GetEducationInstitutionsByType(bool isStudent, string typeId, string culture, CancellationToken ct = default)
@@ -52,16 +57,20 @@ public class UiDataRepository(HttpClient httpClient)
         throw new NotImplementedException();
     }
 
-    public Task<List<EducationSpecialization>> GetEducationInstitutionsByInstituteAndLevel(string instituteId, string levelId, bool isStudent,
+    public Task<List<EducationSpecialization>> GetEducationInstitutionsByInstituteAndLevel(Guid instituteId, string levelId, bool isStudent,
         bool hasPhdEducation, CancellationToken ct = default)
     {
         throw new NotImplementedException();
     }
 
-    public Task<List<EducationSpecialization>> GetSpecializationsByType(string instituteId, bool isStudent, string typeId, string culture,
+    public async Task<List<EducationSpecialization>> GetSpecializationsByType(Guid instituteId, bool isStudent,
         CancellationToken ct = default)
     {
-        throw new NotImplementedException();
+        return await _httpClient
+                   .GetFromJsonAsync<List<EducationSpecialization>>(
+                       $"api/educations/specializationsByType" +
+                       $"?institutionId={instituteId}&isStudent={isStudent}", ct)
+               ?? throw new InvalidDataException("Empty response");
     }
 
     public Task<List<EducationType>> GetEducationTypes(CancellationToken ct = default)
@@ -76,6 +85,6 @@ public class UiDataRepository(HttpClient httpClient)
 
     private async Task<List<CompanyDto>> GetList(
         string path, CancellationToken ct)
-        => await httpClient.GetFromJsonAsync<List<CompanyDto>>(path, ct)
+        => await _httpClient.GetFromJsonAsync<List<CompanyDto>>(path, ct)
            ?? throw new JsonException("Empty upstream response.");
 }

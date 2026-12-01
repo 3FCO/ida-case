@@ -20,6 +20,7 @@ builder.Services.AddHttpClient<
 });
 
 builder.Services.AddScoped<ICompanyService, CompanyService>();
+builder.Services.AddScoped<IEducationService, EducationService>();
 
 var app = builder.Build();
 

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Ida-case")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7bcc6e1eacfd2fbaa1a6aad9de2707effba93145")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a52f813543ca00c93f2d7111090cd15e66a3664a")]
 [assembly: System.Reflection.AssemblyProductAttribute("Ida-case")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Ida-case")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
