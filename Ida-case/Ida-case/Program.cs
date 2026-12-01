@@ -1,3 +1,6 @@
+using Ida_case.Repository;
+using Ida_case.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -5,6 +8,18 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+// Dependency
+builder.Services.AddHttpClient<
+    IUiDataRepository,
+    UiDataRepository>(client =>
+{
+    client.BaseAddress = new Uri("https://ui-data.ida.dk/");
+
+    client.Timeout = TimeSpan.FromSeconds(10);
+});
+
+builder.Services.AddScoped<ICompanyService, CompanyService>();
 
 var app = builder.Build();
 

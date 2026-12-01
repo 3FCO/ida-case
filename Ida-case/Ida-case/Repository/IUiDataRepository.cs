@@ -4,17 +4,17 @@ namespace Ida_case.Repository;
 
 public interface IUiDataRepository
 {
-    Task<CompanyDto[]> GetCompanies(string query, CompanyAssociation companyAssociation);
-    Task<CompanyDto> GetCompany(Guid companyId);
-    Task<CompanyDto> GetCompanyByParentCompany(Guid parentCompanyId);
+    Task<List<CompanyDto>> GetCompanies(string query, CompanyAssociation companyAssociation, CancellationToken ct = default);
+    Task<CompanyDto?> GetCompany(Guid companyId, CancellationToken ct = default);
+    Task<List<CompanyDto>> GetCompanyByParentCompany(Guid parentCompanyId, CancellationToken ct = default);
     
-    Task<CountryDto[]> GetCountries();
+    Task<List<CountryDto>> GetCountries(CancellationToken ct = default);
     
-    Task<EducationInstitution[]?> GetEducationInstitutions(bool isStudent);
-    Task<EducationInstitution[]?> GetEducationInstitutionsByType(bool isStudent, string typeId, string culture);
-    Task<EducationSpecialization[]?> GetEducationInstitutionsByInstituteAndLevel(string instituteId, string levelId, bool isStudent, bool hasPhdEducation);
-    Task<EducationSpecialization[]?> GetSpecializationsByType(string instituteId, bool isStudent, string typeId, string culture);
-    Task<EducationType[]?> GetEducationTypes();
-    Task<EducationLevel[]?> GetEducationLevels();
+    Task<List<EducationInstitution>> GetEducationInstitutions(bool isStudent, CancellationToken ct = default);
+    Task<List<EducationInstitution>> GetEducationInstitutionsByType(bool isStudent, string typeId, string culture, CancellationToken ct = default);
+    Task<List<EducationSpecialization>> GetEducationInstitutionsByInstituteAndLevel(string instituteId, string levelId, bool isStudent, bool hasPhdEducation, CancellationToken ct = default);
+    Task<List<EducationSpecialization>> GetSpecializationsByType(string instituteId, bool isStudent, string typeId, string culture, CancellationToken ct = default);
+    Task<List<EducationType>> GetEducationTypes(CancellationToken ct = default);
+    Task<List<EducationLevel>> GetEducationLevels(CancellationToken ct = default);
     
 }
