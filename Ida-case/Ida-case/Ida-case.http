@@ -1,0 +1,11 @@
+@Ida_case_HostAddress = http://localhost:5226
+
+GET {{Ida_case_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Ida_case_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
